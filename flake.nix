@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     crane.url = "github:ipetkov/crane";
     fenix = {
       url = "github:nix-community/fenix";
@@ -31,7 +31,8 @@
       let
         pkgs = nixpkgs.legacyPackages.${system};
         module = {
-          name = "endgame";
+          pname = "endgame";
+          version = nginx.outputs.packages.default.version;
           meta = {
             description = "OpenIDC handler for nginx";
             license = [ pkgs.lib.licenses.mit ];
