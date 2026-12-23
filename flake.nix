@@ -30,19 +30,19 @@
       system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
-        module = {
+        module = pkgs.mkNginxPlugin (finalAttrs: {
           pname = "endgame";
           version = nginx.outputs.packages.default.version;
           meta = {
             description = "OpenIDC handler for nginx";
             license = [ pkgs.lib.licenses.mit ];
           };
-          inputs = [
+          buildInputs = [
             nginx.outputs.packages.default
             pkgs.openssl
           ];
           src = ./nginx/module;
-        };
+        });
         nginx-headers = pkgs.stdenvNoCC.mkDerivation {
           name = "${pkgs.nginx.name}-headers";
           inherit (pkgs.nginx) version src;
